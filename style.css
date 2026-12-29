@@ -1,0 +1,37 @@
+/* *1 整頁背景設為粉黃色 */
+body {
+    background-color: #fffacd; /* 粉黃色 (LemonChiffon) */
+    text-align: center;
+    font-family: "Microsoft JhengHei", sans-serif;
+    padding: 20px;
+}
+
+/* *2 詩的標題設為：紅色、36點字 */
+h1 {
+    color: red;
+    font-size: 36pt;
+}
+
+/* *2 詩的內容設為：棕色、24點字 */
+.content {
+    color: brown;
+    font-size: 24pt;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+/* *3 頁面中央放1幀劉禹錫的畫像圖(長或寬為200px)、深棕色圖框線(3px)、四周做成圓角(半徑20px) */
+.portrait {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border: 3px solid #5c4033; /* 深棕色 */
+    border-radius: 20px; /* 圓角半徑20px */
+}
+
+.back-link {
+    display: block;
+    margin-top: 30px;
+    font-size: 18px;
+    color: #333;
+}

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <title>將進酒 - 李白</title>
+    <style>
+        /* *1 整頁背景設為粉紅色 */
+        body {
+            background-color: pink;
+            text-align: center;
+            font-family: "Microsoft JhengHei", sans-serif;
+            padding: 20px;
+        }
+        /* *2 詩的標題設為：藍色、40點字 */
+        h1 {
+            color: blue;
+            font-size: 40pt;
+        }
+        /* *2 詩的內容設為：綠色、30點字 */
+        .content {
+            color: green;
+            font-size: 30pt;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+        /* *3 頁面中央放1幀李白畫像圖(長或寬為300px)、深紫色圖框線(5px)、四周做成圓角(半徑50px) */
+        .portrait {
+            width: 300px;
+            height: 300px;
+            object-fit: cover;
+            border: 5px solid purple; /* 深紫色 */
+            border-radius: 50px; /* 圓角半徑50px */
+        }
+        .back-link {
+            display: block;
+            margin-top: 30px;
+            font-size: 18px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- *3 頁面中央放李白畫像圖 -->
+    <!-- 提示：請準備一張名為 libai.jpg 的圖片放在同一個資料夾，或替換下方的 src 網址 -->
+    <img src="libai.jpg" alt="李白畫像" class="portrait" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Li_Bai_by_Gu_Kaizhi_%28cropped%29.jpg/300px-Li_Bai_by_Gu_Kaizhi_%28cropped%29.jpg'">
+
+    <h1>將進酒</h1>
+    <div class="content">
+        君不见，黄河之水天上来，奔流到海不复回。<br>
+        君不见，高堂明镜悲白发，朝如青丝暮成雪。<br>
+        人生得意须尽欢，莫使金樽空对月。<br>
+        天生我材必有用，千金散尽还复来。<br>
+    </div>
+
+    <a href="index.html" class="back-link">回首頁</a>
+
+</body>
+</html>
