@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>特殊技術說明｜祕魯茶飲 PERU TEA</title>
+<style>
+:root{
+  --bg:#f4f6f1; --surface:#ffffff; --ink:#1d2b22; --muted:#5c6d60;
+  --tea:#1e5c3f; --tea-deep:#123c29; --tea-soft:#e3efe5;
+  --amber:#c07a1e; --amber-soft:#f7ead3;
+  --line:#d9e2d8; --code-bg:#14251b; --code-ink:#bfe3c8;
+  --shadow:0 10px 30px rgba(18,60,41,.10);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0e1712; --surface:#16221a; --ink:#e8f1ea; --muted:#a3b8a8;
+    --tea:#4cc38a; --tea-deep:#0b2e1e; --tea-soft:#1c3325;
+    --amber:#e5a44a; --amber-soft:#3a2c16;
+    --line:#2a3d2f; --code-bg:#0a140e; --code-ink:#9fd8ae;
+    --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  line-height:1.65;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+a{color:var(--tea)}
+.wrap{max-width:1020px;margin:0 auto;padding:0 20px}
+
+/* header */
+header{background:linear-gradient(150deg,var(--tea-deep),#1e5c3f 70%,#2a7a52);color:#eef7f0}
+@media (prefers-color-scheme:dark){header{background:linear-gradient(150deg,#081f13,#123c29 70%,#1e5c3f)}}
+.header-in{padding-top:44px;padding-bottom:36px}
+.shop{font-size:.95rem;letter-spacing:.18em;opacity:.85;margin:0 0 6px}
+h1{margin:0;font-size:clamp(1.9rem,5vw,2.7rem);line-height:1.25}
+.lede{margin:14px 0 0;max-width:44em;color:#d8ecdd}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:8px 16px;font-size:.92rem}
+.stat b{font-size:1.15rem;margin-right:4px}
+nav.quick{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+nav.quick a{
+  display:inline-flex;align-items:center;min-height:40px;padding:8px 18px;border-radius:999px;
+  background:#fff;color:#123c29;text-decoration:none;font-weight:700;font-size:.95rem;
+}
+nav.quick a.ghost{background:transparent;color:#eef7f0;border:1.5px solid rgba(255,255,255,.55)}
+nav.quick a:hover{filter:brightness(1.06)}
+
+/* structure */
+section{padding:36px 0 6px}
+h2{font-size:1.35rem;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 18px}
+.structure{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.structure a{
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  padding:16px;text-decoration:none;color:var(--ink);box-shadow:var(--shadow);
+}
+.structure a:hover{border-color:var(--tea)}
+.structure .t{font-weight:800;color:var(--tea);display:block}
+.structure .d{font-size:.88rem;color:var(--muted)}
+.structure code{font-size:.78rem;color:var(--amber);word-break:break-all}
+
+/* table */
+.table-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;margin-bottom:8px}
+table{width:100%;border-collapse:collapse}
+thead th{
+  text-align:left;background:var(--tea-soft);color:var(--tea);
+  padding:14px 16px;font-size:.92rem;letter-spacing:.04em;
+}
+tbody td{padding:18px 16px;border-top:1px solid var(--line);vertical-align:top}
+tbody tr:hover{background:color-mix(in srgb,var(--tea-soft) 45%,transparent)}
+td.num{width:52px}
+.num span{
+  display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;
+  border-radius:50%;background:var(--tea);color:#fff;font-weight:800;font-size:.95rem;
+}
+@media (prefers-color-scheme:dark){.num span{color:#0b2e1e}}
+.tech{font-weight:800;font-size:1.02rem;display:block}
+.tag{
+  display:inline-block;margin-top:6px;padding:2px 10px;border-radius:999px;
+  font-size:.75rem;font-weight:700;letter-spacing:.05em;
+  background:var(--amber-soft);color:var(--amber);
+}
+.tag.js{background:var(--tea-soft);color:var(--tea)}
+.loc{
+  display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 14px;
+  border:1.5px solid var(--tea);border-radius:999px;text-decoration:none;
+  font-weight:700;font-size:.92rem;white-space:nowrap;
+}
+.loc:hover{background:var(--tea);color:#fff}
+@media (prefers-color-scheme:dark){.loc:hover{color:#0b2e1e}}
+.loc-path{display:block;margin-top:6px;font-size:.78rem;color:var(--muted)}
+.desc{margin:0}
+code.snip{
+  display:block;margin-top:10px;background:var(--code-bg);color:var(--code-ink);
+  border-radius:10px;padding:10px 14px;font-size:.82rem;line-height:1.55;
+  font-family:ui-monospace,"SF Mono",Consolas,monospace;white-space:pre-wrap;word-break:break-word;
+}
+
+.note{
+  background:var(--amber-soft);border-radius:14px;padding:16px 20px;margin:22px 0 6px;font-size:.95rem;
+}
+.note b{color:var(--amber)}
+footer{margin-top:40px;border-top:1px solid var(--line);padding:26px 0 34px;color:var(--muted);font-size:.92rem}
+footer .who{color:var(--ink);font-weight:700}
+footer a{font-weight:700}
+
+@media (max-width:820px){
+  .structure{grid-template-columns:repeat(2,1fr)}
+  thead{display:none}
+  table,tbody,tr,td{display:block;width:100%}
+  tbody tr{padding:18px 18px 20px;border-top:1px solid var(--line)}
+  tbody tr:first-child{border-top:none}
+  tbody td{border-top:none;padding:0}
+  td.num{margin-bottom:8px}
+  td.cell-loc{margin:12px 0}
+}
+@media (max-width:420px){.structure{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap header-in">
+    <p class="shop">祕魯茶飲 PERU TEA</p>
+    <h1>特殊技術說明</h1>
+    <p class="lede">本頁彙整「祕魯茶飲 PERU TEA」飲料店商店網站所使用的特殊技術，逐項說明技術內容與在網站中的應用位置。點擊「應用位置」連結，即可直接前往首頁對應區塊查看實際效果。</p>
+    <div class="stats">
+      <span class="stat"><b>10</b>項特殊技術</span>
+      <span class="stat"><b>HTML</b>＋ CSS ＋ JavaScript</span>
+      <span class="stat"><b>1</b>個檔案完成整站</span>
+    </div>
+    <nav class="quick" aria-label="網站導覽">
+      <a href="index.html">← 回商店首頁</a>
+      <a class="ghost" href="index.html#menu">飲品菜單</a>
+      <a class="ghost" href="index.html#about">品牌故事</a>
+      <a class="ghost" href="index.html#store">門市資訊</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section aria-labelledby="structure-h">
+    <h2 id="structure-h">網站結構與連結位置</h2>
+    <p class="sub">商店網站以單一首頁呈現，透過錨點（anchor）連結到各區塊；本說明頁的每個「應用位置」都連回下列對應位置。</p>
+    <div class="structure">
+      <a href="index.html"><span class="t">商店首頁</span><span class="d">主視覺、熱門推薦與購物車入口</span><br><code>index.html</code></a>
+      <a href="index.html#menu"><span class="t">飲品菜單</span><span class="d">12 款飲品、分類篩選與搜尋</span><br><code>index.html#menu</code></a>
+      <a href="index.html#about"><span class="t">品牌故事</span><span class="d">店長祕魯與品牌介紹</span><br><code>index.html#about</code></a>
+      <a href="index.html#store"><span class="t">門市資訊</span><span class="d">營業時間、地址與聯絡方式</span><br><code>index.html#store</code></a>
+    </div>
+  </section>
+
+  <section aria-labelledby="tech-h">
+    <h2 id="tech-h">特殊技術一覽表</h2>
+    <p class="sub">共 10 項技術，涵蓋版面排版、互動操作、購物流程與使用者體驗。</p>
+
+    <div class="table-card">
+      <table>
+        <thead>
+          <tr><th scope="col">編號</th><th scope="col">技術名稱</th><th scope="col">應用位置</th><th scope="col">說明</th></tr>
+        </thead>
+        <tbody>
+
+          <tr>
+            <td class="num"><span>1</span></td>
+            <td><span class="tech">響應式版面（Responsive Web Design）</span><span class="tag">CSS</span></td>
+            <td class="cell-loc"><a class="loc" href="index.html">商店首頁 →</a><span class="loc-path">index.html（全站）</span></td>
+            <td>
+              <p class="desc">使用 viewport 設定與 CSS Media Query，依螢幕寬度自動調整排版：電腦版多欄並排、手機版自動減少欄數並堆疊，導覽列與按鈕也放大觸控範圍，確保手機與電腦都能順暢瀏覽與點餐。</p>
+              <code class="snip">@media (max-width: 768px) {
+  .menu-grid { grid-template-columns: 1fr 1fr; }
+}</code>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="num"><span>2</span></td>
+            <td><span class="tech">CSS Grid 商品卡片排版</span><span class="tag">CSS</span></td>
+            <td class="cell-loc"><a class="loc" href="index.html#menu">飲品菜單 →</a><span class="loc-path">index.html#menu</span></td>
+            <td>
+              <p class="desc">12 款飲品以 CSS Grid 排成整齊的商品卡片牆，使用 <b>auto-fill</b> 與 <b>minmax()</b> 讓欄數隨容器寬度自動增減，卡片間距一致、不需逐一計算寬度。</p>
+              <code class="snip">.menu-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}</code>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="num"><span>3</span></td>
+            <td><span class="tech">分類篩選與關鍵字搜尋</span><span class="tag js">JavaScript</span></td>
+            <td class="cell-loc"><a class="loc" href="index.html#menu">飲品菜單 →</a><span class="loc-path">index.html#menu</span></td>
+            <td>
+              <p class="desc">菜單上方提供分類按鈕（全部、純茶、奶茶、果茶等）與搜尋框，JavaScript 即時比對商品分類與名稱，只顯示符合條件的飲品，不需重新載入頁面即可找到想喝的品項。</p>
+              <code class="snip">const list = drinks.filter(d =&gt;
+  (cat === '全部' || d.category === cat) &amp;&amp;
+  d.name.includes(keyword));</code>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="num"><span>4</span></td>
+            <td><span class="tech">商品客製化選項</span><span class="tag js">JavaScript</span></td>
+            <td class="cell-loc"><a class="loc" href="index.html#menu">飲品菜單 →</a><span class="loc-path">index.html#menu</span></td>
+            <td>
+              <p class="desc">點選任一飲品後可客製化：<b>大小</b>（中杯／大杯）、<b>甜度</b>、<b>冰塊</b>與<b>加料</b>（珍珠、椰果等），選項即時連動價格，大杯與加料會自動加價，金額同步更新顯示。</p>
+              <code class="snip">price = 基本價
+  + (size === '大杯' ? 大杯加價 : 0)
+  + 加料總價;</code>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="num"><span>5</span></td>
+            <td><span class="tech">購物車加入、刪除與自動算總金額</span><span class="tag js">JavaScript</span></td>
+            <td class="cell-loc"><a class="loc" href="index.html#menu">飲品菜單 →</a><span class="loc-path">index.html#menu（購物車）</span></td>
+            <td>
+              <p class="desc">以 JavaScript 陣列管理購物車：加入商品、調整數量、刪除品項，畫面與總金額即時重新計算；購物車圖示上的數字徽章同步顯示目前杯數。</p>
+              <code class="snip">const total = cart.reduce(
+  (sum, item) =&gt; sum + item.price * item.qty, 0);</code>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="num"><span>6</span></td>
+            <td><span class="tech">自取滿額折扣與外送免運計算</span><span class="tag js">JavaScript</span></td>
+            <td class="cell-loc"><a class="loc" href="index.html">商店首頁 →</a><span class="loc-path">index.html（結帳區）</span></td>
+            <td>
+              <p class="desc">結帳時依取餐方式自動計算優惠：<b>自取</b>滿額享折扣、<b>外送</b>滿額免運費，未達門檻則加收外送費，折扣與運費明細逐項列出，最後算出應付總額。</p>
+              <code class="snip">if (method === '自取' &amp;&amp; subtotal &gt;= 滿額門檻)
+  discount = 依規則計算折扣;
+if (method === '外送')
+  shipping = subtotal &gt;= 免運門檻 ? 0 : 外送費;</code>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="num"><span>7</span></td>
+            <td><span class="tech">結帳表單驗證</span><span class="tag js">JavaScript</span></td>
+            <td class="cell-loc"><a class="loc" href="index.html">商店首頁 →</a><span class="loc-path">index.html（結帳表單）</span></td>
+            <td>
+              <p class="desc">送出訂單前以 JavaScript 檢查必填欄位：姓名、電話格式、取餐方式（外送需填地址），未填或格式錯誤時在欄位旁顯示提示並阻止送出，避免產生不完整的訂單。</p>
+              <code class="snip">if (!/^09\d{8}$/.test(phone)) {
+  showError('請輸入正確的手機號碼');
+  return;
+}</code>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="num"><span>8</span></td>
+            <td><span class="tech">訂單完成明細產生與複製／下載</span><span class="tag js">JavaScript</span></td>
+            <td class="cell-loc"><a class="loc" href="index.html">商店首頁 →</a><span class="loc-path">index.html（訂單完成）</span></td>
+            <td>
+              <p class="desc">結帳成功後自動產生訂單編號與完整明細（品項、客製化內容、金額），並提供「複製明細」與「下載明細」功能，使用 Clipboard API 與 Blob 讓顧客保存訂單內容。</p>
+              <code class="snip">navigator.clipboard.writeText(orderText);
+const blob = new Blob([orderText],
+  { type: 'text/plain' });</code>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="num"><span>9</span></td>
+            <td><span class="tech">彈出視窗（Modal）</span><span class="tag">CSS ＋ JavaScript</span></td>
+            <td class="cell-loc"><a class="loc" href="index.html#menu">飲品菜單 →</a><span class="loc-path">index.html#menu（商品詳情）</span></td>
+            <td>
+              <p class="desc">點選飲品卡片時，以置中彈出視窗顯示商品詳情與客製化選項，背景加半透明遮罩；可點遮罩、關閉按鈕或按 Esc 關閉，不跳頁即可完成選購。</p>
+              <code class="snip">modal.classList.add('open');
+document.addEventListener('keydown', e =&gt; {
+  if (e.key === 'Escape') closeModal();
+});</code>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="num"><span>10</span></td>
+            <td><span class="tech">平滑捲動與回到頂部</span><span class="tag">CSS ＋ JavaScript</span></td>
+            <td class="cell-loc"><a class="loc" href="index.html#about">品牌故事 →</a><span class="loc-path">index.html#about、#store</span></td>
+            <td>
+              <p class="desc">導覽列連結（菜單、品牌故事、門市資訊）使用 CSS <b>scroll-behavior: smooth</b> 平滑捲動到對應區塊；頁面捲動一段距離後右下角出現「回到頂部」按鈕，一鍵滑回首頁頂端。</p>
+              <code class="snip">html { scroll-behavior: smooth; }
+window.scrollTo({ top: 0, behavior: 'smooth' });</code>
+            </td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note"><b>說明：</b>以上技術皆以原生 HTML、CSS 與 JavaScript 完成，未使用外部框架；商店網站（index.html）與本說明頁（tech.html）一同上傳至 GitHub Pages 部署，點擊各項「應用位置」即可回到商店對應區塊驗證效果。</div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="who">祕魯茶飲 PERU TEA — 期末實作商店網站</p>
+    <p>製作：陳銘佑　學號：91318126</p>
+    <p><a href="index.html">← 回商店首頁</a>　·　<a href="index.html#menu">飲品菜單</a>　·　<a href="index.html#about">品牌故事</a>　·　<a href="index.html#store">門市資訊</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
